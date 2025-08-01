@@ -1,0 +1,138 @@
+{
+  "Bend Function Definition": {
+    "prefix": "def",
+    "body": [
+      "def ${1:function_name}(${2:parameters}):",
+      "  ${3:// Function body}",
+      "  ${0:return result}"
+    ],
+    "description": "Create a Bend function definition"
+  },
+  "Bend Main Function": {
+    "prefix": "main",
+    "body": [
+      "def main():",
+      "  ${1:// Main function body}",
+      "  ${0:return result}"
+    ],
+    "description": "Create a Bend main function"
+  },
+  "Bend Switch Statement": {
+    "prefix": "switch",
+    "body": [
+      "switch ${1:expression}:",
+      "  case ${2:pattern1}:",
+      "    ${3:// Case 1 body}",
+      "  case ${4:pattern2}:",
+      "    ${5:// Case 2 body}",
+      "  case _:",
+      "    ${0:// Default case}"
+    ],
+    "description": "Create a Bend switch statement"
+  },
+  "Bend If-Else": {
+    "prefix": "if",
+    "body": [
+      "if ${1:condition}:",
+      "  ${2:// If body}",
+      "else:",
+      "  ${0:// Else body}"
+    ],
+    "description": "Create a Bend if-else statement"
+  },
+  "Bend Data Type": {
+    "prefix": "data",
+    "body": [
+      "data ${1:TypeName}:",
+      "  ${2:Constructor1}(${3:field1})",
+      "  ${0:Constructor2}(${4:field2})"
+    ],
+    "description": "Create a Bend data type definition"
+  },
+  "Bend Let Binding": {
+    "prefix": "let",
+    "body": [
+      "let ${1:variable} = ${0:expression}"
+    ],
+    "description": "Create a Bend let binding"
+  },
+  "Bend Parallel Sum Template": {
+    "prefix": "parallelsum",
+    "body": [
+      "// Parallel sum using divide-and-conquer",
+      "def sum_range(start, end):",
+      "  if start == end:",
+      "    return start",
+      "  else:",
+      "    let mid = (start + end) / 2",
+      "    let left = sum_range(start, mid)",
+      "    let right = sum_range(mid + 1, end)",
+      "    return left + right",
+      "",
+      "def main():",
+      "  let result = sum_range(${1:start}, ${2:end})",
+      "  return result"
+    ],
+    "description": "Create a parallel sum template"
+  },
+  "Bend Tree Operations Template": {
+    "prefix": "tree",
+    "body": [
+      "// Binary tree data structure",
+      "data Tree:",
+      "  Leaf(value)",
+      "  Node(left, right, value)",
+      "",
+      "def tree_${1:operation}(tree):",
+      "  switch tree:",
+      "    case Tree/Leaf(value):",
+      "      return ${2:leaf_case}",
+      "    case Tree/Node(left, right, value):",
+      "      let left_result = tree_${1:operation}(left)",
+      "      let right_result = tree_${1:operation}(right)",
+      "      return ${0:combine_results}"
+    ],
+    "description": "Create a tree operations template"
+  },
+  "Bend Matrix Operations Template": {
+    "prefix": "matrix",
+    "body": [
+      "// Matrix operation template",
+      "def matrix_${1:operation}(mat_a, mat_b):",
+      "  switch (mat_a, mat_b):",
+      "    case ([], []):",
+      "      return []",
+      "    case ([row_a] ++ rest_a, [row_b] ++ rest_b):",
+      "      let new_row = row_${1:operation}(row_a, row_b)",
+      "      let rest_result = matrix_${1:operation}(rest_a, rest_b)",
+      "      return [new_row] ++ rest_result",
+      "",
+      "def row_${1:operation}(row_a, row_b):",
+      "  switch (row_a, row_b):",
+      "    case ([], []):",
+      "      return []",
+      "    case ([a] ++ rest_a, [b] ++ rest_b):",
+      "      return [${2:operation_expr}] ++ row_${1:operation}(rest_a, rest_b)"
+    ],
+    "description": "Create a matrix operations template"
+  },
+  "Bend CUDA Comment": {
+    "prefix": "cuda",
+    "body": [
+      "// Optimized for RTX 5070 Ti CUDA execution",
+      "// This function will be parallelized across GPU cores",
+      "${0}"
+    ],
+    "description": "Add CUDA optimization comment"
+  },
+  "Bend Performance Comment": {
+    "prefix": "perf",
+    "body": [
+      "// Performance: O(${1:complexity})",
+      "// Parallelization: ${2:parallel_strategy}",
+      "// GPU utilization: ${3:utilization_level}",
+      "${0}"
+    ],
+    "description": "Add performance analysis comment"
+  }
+}

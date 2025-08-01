@@ -1,0 +1,95 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# PyTorch
+*.pth
+*.pt
+checkpoints/
+logs/
+runs/
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# VS Code
+.vscode/launch.json
+.vscode/c_cpp_properties.json
+
+# Rust
+target/
+Cargo.lock
+**/*.rs.bk
+
+# Bend compilation outputs
+*.hvm
+*.cru
+
+# System files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# Environment variables
+.env
+.env.local
+
+# CUDA compilation
+*.o
+*.cu.o
+*.ptx
+
+# Performance logs
+*.log
+benchmark_results/
+profiling_output/
+
+# Temporary files
+tmp/
+temp/
+.tmp/
+
+# IDE files
+.idea/
+*.iml
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# GPU profiling
+nsight-*/
+nvprof_*
+*.nvvp
+
+# Personal notes (if any)
+PERSONAL_NOTES.md
+TODO.md

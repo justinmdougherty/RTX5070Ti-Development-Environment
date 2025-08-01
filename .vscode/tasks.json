@@ -1,0 +1,138 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Bend: Run Sequential (Rust)",
+      "type": "shell",
+      "command": "wsl",
+      "args": [
+        "bash",
+        "-c",
+        "cd /mnt/c/Development/Setup/Bend && source ~/.cargo/env && bend run-rs '${fileBasenameNoExtension}.bend'"
+      ],
+      "group": "build",
+      "presentation": {
+        "echo": true,
+        "reveal": "always",
+        "focus": false,
+        "panel": "new",
+        "showReuseMessage": true,
+        "clear": false
+      },
+      "options": {
+        "cwd": "${workspaceFolder}/Bend"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Bend: Run Parallel (C)",
+      "type": "shell", 
+      "command": "wsl",
+      "args": [
+        "bash",
+        "-c",
+        "cd /mnt/c/Development/Setup/Bend && source ~/.cargo/env && bend run-c '${fileBasenameNoExtension}.bend' -s"
+      ],
+      "group": "build",
+      "presentation": {
+        "echo": true,
+        "reveal": "always", 
+        "focus": false,
+        "panel": "new",
+        "showReuseMessage": true,
+        "clear": false
+      },
+      "options": {
+        "cwd": "${workspaceFolder}/Bend"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Bend: Run CUDA (RTX 5070 Ti)",
+      "type": "shell",
+      "command": "wsl", 
+      "args": [
+        "bash",
+        "-c", 
+        "cd /mnt/c/Development/Setup/Bend && source ~/.cargo/env && bend run-cu '${fileBasenameNoExtension}.bend' -s"
+      ],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "presentation": {
+        "echo": true,
+        "reveal": "always",
+        "focus": false, 
+        "panel": "new",
+        "showReuseMessage": true,
+        "clear": false
+      },
+      "options": {
+        "cwd": "${workspaceFolder}/Bend"
+      },
+      "problemMatcher": [],
+      "dependsOn": []
+    },
+    {
+      "label": "Bend: Compile to C",
+      "type": "shell",
+      "command": "wsl",
+      "args": [
+        "bash",
+        "-c",
+        "cd /mnt/c/Development/Setup/Bend && source ~/.cargo/env && bend gen-c '${fileBasenameNoExtension}.bend'"
+      ],
+      "group": "build",
+      "presentation": {
+        "echo": true,
+        "reveal": "always",
+        "focus": false,
+        "panel": "new"
+      },
+      "options": {
+        "cwd": "${workspaceFolder}/Bend"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Bend: Compile to CUDA",
+      "type": "shell",
+      "command": "wsl",
+      "args": [
+        "bash",
+        "-c", 
+        "cd /mnt/c/Development/Setup/Bend && source ~/.cargo/env && bend gen-cu '${fileBasenameNoExtension}.bend'"
+      ],
+      "group": "build",
+      "presentation": {
+        "echo": true,
+        "reveal": "always",
+        "focus": false,
+        "panel": "new"
+      },
+      "options": {
+        "cwd": "${workspaceFolder}/Bend"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Bend: Check Version",
+      "type": "shell",
+      "command": "wsl",
+      "args": [
+        "bash",
+        "-c",
+        "source ~/.cargo/env && bend --version && hvm --version"
+      ],
+      "group": "test",
+      "presentation": {
+        "echo": true,
+        "reveal": "always",
+        "focus": false,
+        "panel": "new"
+      },
+      "problemMatcher": []
+    }
+  ]
+}
